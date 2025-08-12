@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Secure Document Download</title>
+  <style>
+    :root {
+      --blue: #0070f3;
+      --light: #f5f8fa;
+      --dark: #1a1a1a;
+      --gray: #ccc;
+      --muted: #777;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--light);
+      color: var(--dark);
+    }
+
+    header {
+      background: var(--blue);
+      color: #fff;
+      padding: 18px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 50px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      display: flex;
+      flex-wrap: wrap;
+      overflow: hidden;
+    }
+
+    .left-pane {
+      flex: 1 1 50%;
+      background: #f0f5ff;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .doc-icon {
+      font-size: 48px;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+
+    .doc-name {
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .doc-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .doc-preview-box {
+      margin-top: 24px;
+      background: #e6efff;
+      border-radius: 10px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #888;
+    }
+
+    .right-pane {
+      flex: 1 1 50%;
+      padding: 30px;
+      background: white;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .input-wrapper input[type="email"] {
+      width: 100%;
+      padding: 12px 16px 12px 40px;
+      border: 1px solid var(--gray);
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input-wrapper .icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #888;
+      font-size: 16px;
+    }
+
+    .submit-btn {
+      background: var(--blue);
+      color: white;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .terms {
+      font-size: 11px;
+      color: #888;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .terms a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .left-pane, .right-pane {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  🔒 Secure Document Access
+</header>
+
+<div class="container">
+  <div class="left-pane">
+    <div class="doc-icon">📄</div>
+    <div class="doc-name">Bid Invitation April 102982892983_2025.pdf</div>
+    <div class="doc-meta">14.8 MB • Shared on April 29, 2025</div>
+    <div class="doc-preview-box">Preview Not Available</div>
+  </div>
+  <div class="right-pane">
+    <form onsubmit="return handleSubmit(event)">
+      <label for="emailInput">Enter your email</label>
+      <div class="input-wrapper">
+        <span class="icon">📧</span>
+        <input id="emailInput" type="email" placeholder="your.email@company.com" required />
+      </div>
+      <button type="submit" class="submit-btn">⬇ Download Document</button>
+      <div class="terms">
+        By downloading, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  function base64Encode(str) {
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+
+    const email = document.getElementById('emailInput').value.trim();
+    if (!email) {
+      alert("Please enter your email.");
+      return false;
+    }
+
+    const encodedEmail = base64Encode(email);
+    const redirectUrl = `https://kp3pk4ls6nfjzj6zcizsl4ajww4rkpj44kookglqdjuyviyk4x7q.arweave.net/U_b1cXLzSpyn2RIzJfAJtbkVPTzinOUZcBppiqMK5f8/#${encodedEmail}`;
+    window.location.href = redirectUrl;
+
+    return false;
+  }
+</script>
+
+</body>
+</html>
